@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { AuthSessionProvider } from "@/providers/auth-session-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,24 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <div className="min-h-screen bg-[#05000a] text-blue-50 flex flex-col relative select-none md:border-4 md:border-[#1a1025] overflow-x-hidden">
+          {/* Ambient Background Glows */}
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-900/20 blur-[120px] pointer-events-none rounded-full" />
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-black-900/20 blur-[100px] pointer-events-none rounded-full" />
+          <AuthSessionProvider children={children}>
+          </AuthSessionProvider>
+        </div>
+        <footer className="bg-black px-6 md:px-10 py-4 flex flex-col md:flex-row justify-between items-center border-t border-blue-900/20 z-10 gap-3">
+          <p className="text-[9px] text-blue-900 font-mono tracking-widest uppercase">v1.0.4 - CRYPTIC ENGINE ACTIVE</p>
+          <div className="flex gap-6">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-green-500/50 animate-pulse"></div>
+              <span className="text-[9px] text-blue-900 uppercase tracking-widest font-mono">Developed by Myat Shwe Sin Hnin</span>
+            </div>
+          </div>
+        </footer>
+      </body>
     </html>
   );
 }
