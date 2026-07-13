@@ -92,7 +92,6 @@ export default function QuestionDraw() {
                     <input
                         id="question-input"
                         type="text"
-                        requiblue
                         value={question}
                         onChange={(e) => setQuestion(e.target.value)}
                         placeholder="e.g., Should I proceed with the proposed creative partnership?"
