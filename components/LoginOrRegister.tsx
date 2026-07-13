@@ -69,14 +69,14 @@ export default function LoginOrRegister() {
 
             if (email && name) {
                 await registerApi.register({ email, name, password })
-                const loginResponse = await authAPI.login({ email });
-                const role = loginResponse.data.data.role;
+                // const loginResponse = await authAPI.login({ email });
+                // const role = loginResponse.data.data.role;
 
-                if (role === "USER") {
-                    router.push('/services');
-                } else if (role === "ADMIN") {
-                    router.push('/admin-dashboard');
-                }
+                // if (role === "USER") {
+                //     router.push('/services');
+                // } else if (role === "ADMIN") {
+                //     router.push('/admin-dashboard');
+                // }
             }
 
 

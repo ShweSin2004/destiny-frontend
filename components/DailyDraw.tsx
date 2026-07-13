@@ -1,27 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Compass, Sparkles } from 'lucide-react';
+import { Compass, Eye, Sparkles } from 'lucide-react';
 import { services } from '@/api/daily-draw';
-
-type Card = {
-    id: number,
-    name: string,
-    description: string,
-    meaning: string
-}
+import { Card } from '@/api/daily-draw/type';
 
 export default function DailyDraw() {
     const [drawn, setDrawn] = useState(false);
-    const [isFlipped, setIsFlipped] = useState(true);
-    let card;
+    const [isFlipped, setIsFlipped] = useState(false);
+    const [cardData, setCardData] = useState<Card | null>(null);
 
     const drawCard = async () => {
-        setDrawn(true)
         setIsFlipped(false)
 
         try {
             const res = await services.dailydraw()
-            res.data.data
+            setCardData(res.data.data)
+            setDrawn(true)
+            setIsFlipped(true)
 
         } catch (error) {
             console.log("[[ERROR MESSAGE INCOMING.....]]\n" + error)
@@ -30,7 +25,7 @@ export default function DailyDraw() {
 
     return (
         <>
-            <div id="dailydraw-container" className="space-y-6">
+            <div id="dailydraw-container" className="space-y-6 mx-auto my-auto">
                 <div>
                     <h2 className="font-serif text-2xl font-bold italic text-blue-200 flex items-center gap-2">
                         <Compass className="w-6 h-6 text-blue-400" />
@@ -41,7 +36,7 @@ export default function DailyDraw() {
             </div>
 
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-4">
+            <div className="grid grid-cols-1 lg:grid-cols-12 space-y-6 mx-auto gap-8 items-center py-4">
                 {/* Card Stage (Col 1-5) */}
                 <div className="lg:col-span-5 flex flex-col items-center justify-center py-6">
                     <div className="relative w-64 h-96 perspective-1000">
@@ -108,9 +103,39 @@ export default function DailyDraw() {
                                 </motion.div>
                             )}
                         </AnimatePresence>
+
+                        {cardData && (
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key="tarot-reading"
+                                    initial={{ opacity: 0, x: 20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: 0.4 }}
+                                    className="space-y-4"
+                                >
+                                    <div className="bg-[#0e071a] mx-auto my-auto border border-purple-950 rounded-xl p-5 relative overflow-hidden">
+                                        <div className="absolute top-0 right-0 p-3">
+                                            <Sparkles className="w-4 h-4 text-purple-500/40" />
+                                        </div>
+
+                                        <span className="text-[10px] tracking-widest text-purple-500 font-bold block mb-1">THE DIVINE REVELATION</span>
+                                        <h3 className="font-serif text-lg font-bold text-purple-200">
+                                            {cardData?.name} — <span className="text-purple-400">{cardData.reversed ? 'Reversed' : 'Upright'}</span>
+                                        </h3>
+
+                                        <p className="text-xs text-purple-400/80 mt-2 italic leading-relaxed">
+                                            "{cardData.description}"
+                                        </p>
+                                        <p className="text-xs text-purple-400/80 mt-2 italic leading-relaxed">
+                                            "{cardData.meaning}"
+                                        </p>
+                                    </div>
+                                </motion.div>
+                            </AnimatePresence>
+                        )}
                     </div>
                 </div>
-            </div >
+            </div>
         </>
     )
 }

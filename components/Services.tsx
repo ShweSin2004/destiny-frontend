@@ -1,7 +1,9 @@
 'use client'
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Compass, Sparkles, MailOpen } from 'lucide-react';
+import DailyDraw from './DailyDraw';
+import QuestionDraw from './QuestionDraw';
 
 export default function Services() {
     const [activePanel, setActivePanel] = useState<'dailydraw' | 'questiondraw' | 'readingrequests' | 'settings' | 'history'>('dailydraw');
@@ -66,9 +68,14 @@ export default function Services() {
                 </AnimatePresence>
             </main>
 
-            {activePanel == 'dailydraw' && <div>
-                
-            </div> }
+            {activePanel == 'dailydraw' && <DailyDraw/>
+            }
+
+            {
+                activePanel == 'questiondraw' && <div>
+                    <QuestionDraw/>
+                </div>
+            }
         </>
     )
 }
