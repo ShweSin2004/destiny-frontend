@@ -1,5 +1,5 @@
 'use client'
-import { authAPI } from "@/api/login"
+import { loginApi } from "@/api/login"
 import { getSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
 
@@ -12,14 +12,14 @@ export default function Auth() {
         const email = res?.user.email
 
         if (email) {
-            const response = await authAPI.login({ email })
+            const response = await loginApi.login({ email })
 
-            if (response.data.data.role == "USER") {
+            if (response.data.data!.role == "USER") {
                 router.push('/services');
             }
-            else if (response.data.data.role == "ADMIN") {
+            else if (response.data.data!.role == "ADMIN") {
                 router.push('/admin-dashboard');
-            }
+            } 
         }
     }
 

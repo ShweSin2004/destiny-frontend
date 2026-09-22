@@ -1,118 +1,40 @@
 import axios from "axios";
+import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
-export const apiKey = "jujh3hj4k5lbkjh6lh3lkh8lknljhbl0"
+export const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
 
-const instance = axios.create({
-    baseURL: 'http://localhost:1234'
-})
+export const authAxios = axios.create({ baseURL });
 
-export type AccountType = {
-    id: number,
-    name: string,
-    email: string,
-    password: string,
-    role: string
-}
-/**
- * Shared types for Destiny Tarot App
- */
+authAxios.interceptors.request.use(
+  async (config) => {
+    // 1. Always attach apiKey to authenticated requests
+    config.headers["apiKey"] = process.env.NEXT_PUBLIC_API_KEY;
 
-export type UserRole = 'USER' | 'ADMIN';
+    let accessToken: string | undefined;
 
-export interface User {
-  id: number;
-  email: string;
-  name: string;
-  role: UserRole;
-  passwordSet: boolean;
-  password?: string;
-  googleId?: string;
-}
+    // 2. Runtime detection for NextAuth session
+    const isServer = typeof window === "undefined";
 
-export interface Deck {
-  id: number;
-  name: string;
-  description: string;
-}
+    if (isServer) {
+      const { getServerSession } = await import("next-auth");
+      const session = await getServerSession(authOptions);
+      accessToken = session?.user?.accessToken;
+    } else {
+      const { getSession } = await import("next-auth/react");
+      const session = await getSession();
+      accessToken = session?.user?.accessToken;
+    }
 
-export interface Card {
-  id: number;
-  deckId: number;
-  name: string;
-  type: 'MAJOR' | 'MINOR';
-  description: string;
-  meaningUpright?: string;
-  meaningReversed?: string;
-}
+    // 3. Attach Authorization header if token exists
+    if (accessToken) {
+      config.headers["Authorization"] = `Bearer ${accessToken}`;
+    } else {
+      console.warn(`[authAxios] Missing access token for request: ${config.url}`);
+    }
 
-export interface ReadingRequest {
-  id: number;
-  userId: number;
-  userEmail: string;
-  userName: string;
-  question: string;
-  cardCount: number;
-  drawnCards: Card[];
-  status: 'PENDING' | 'REPLIED';
-  requestedAt: string;
-  replyText?: string;
-  repliedAt?: string;
-}
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
 
-export interface CommonResponse<T = any> {
-  statusCode: number;
-  message: string;
-  data: T;
-  success: boolean;
-}
-
-export interface LoginRequest {
-  email: string;
-  password?: string;
-  googleToken?: string;
-  isGoogle?: boolean;
-  name?: string;
-}
-
-export interface ChangeUserInfoRequest {
-  name?: string;
-  email?: string;
-  role?: UserRole;
-}
-
-export interface ReadingReplyRequest {
-  replyText: string;
-}
-
-export interface DeckRequest {
-  name: string;
-  description: string;
-}
-
-export interface CardsRequest {
-  deckId: number;
-  name: string;
-  type: 'MAJOR' | 'MINOR';
-  description: string;
-  meaningUpright?: string;
-  meaningReversed?: string;
-}
-
-export interface GetDeckRequest {
-  deckId: number;
-}
-
-export interface QuestionDrawRequest {
-  question: string;
-  cardCount: number;
-  deckId?: number;
-}
-
-export interface ReadingRequestApi {
-  question: string;
-  cardCount: number;
-  drawnCardIds: number[];
-}
-
-
-export default instance;
+export default authAxios;
