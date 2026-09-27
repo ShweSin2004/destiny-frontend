@@ -31,11 +31,11 @@ export default function DailyDraw() {
       >
         <div className="flex gap-4 justify-between">
           <div>
-            <h2 className="font-serif text-2xl font-bold italic text-blue-200 flex items-center gap-2">
-              <Compass className="w-6 h-6 text-blue-400" />
+            <h2 className="font-serif text-3xl font-bold italic text-white-200 flex items-center gap-2">
+              <Compass className="w-6 h-6 text-white-400" />
               The Daily Draw
             </h2>
-            <p className="text-xs text-blue-400/70 mt-1">
+            <p className="text-blue-400/70 mt-1">
               Acquire your singular guidance, aligning your morning intent with
               the cosmic flow.
             </p>
@@ -46,7 +46,7 @@ export default function DailyDraw() {
             type="button"
             disabled={pending}
             onClick={drawCard}
-            className="sm:self-end bg-gradient-to-r from-blue-800 to-indigo-900 border border-blue-400/20 text-blue-100 font-serif italic text-base py-3 px-8 rounded-lg shadow-xl hover:shadow-blue-500/10 transition-all cursor-pointer disabled:opacity-40 flex items-center justify-center gap-2"
+            className="sm:self-end bg-gradient-to-r from-blue-800 to-indigo-900 border border-blue-400/20 text-white-100 font-serif italic text-base py-3 px-8 rounded-lg shadow-xl hover:shadow-blue-500/10 transition-all cursor-pointer disabled:opacity-40 flex items-center justify-center gap-2"
           >
             <RefreshCw className="w-4 h-4" />
             {drawn ? "Draw Again" : "Commence Daily Draw"}
@@ -84,16 +84,16 @@ export default function DailyDraw() {
                           repeat: Infinity,
                           ease: "easeInOut",
                         }}
-                        className="text-blue-400 group-hover:text-blue-300 flex flex-col items-center gap-2 text-center"
+                        className="text-white-400 group-hover:text-white-300 flex flex-col items-center gap-2 text-center"
                       >
                         {/* Rotating Ornate Symbol */}
                         <div className="w-12 h-12 mb-4 border border-blue-500/40 rotate-45 flex items-center justify-center">
                           <div className="w-8 h-8 border border-blue-500/20"></div>
                         </div>
-                        <span className="font-serif text-sm tracking-widest text-blue-400/80 group-hover:text-blue-300 mt-2">
+                        <span className="font-serif text-sm tracking-widest text-white-400/80 group-hover:text-white-300 mt-2">
                           DESTINY TAROT
                         </span>
-                        <span className="text-[10px] text-blue-600 tracking-wider">
+                        <span className="text-[10px] text-white-600 tracking-wider">
                           TAP TO CONVERT INTENT
                         </span>
                       </motion.div>
@@ -115,7 +115,7 @@ export default function DailyDraw() {
                         <div className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-blue-500/20"></div>
                         <div className="absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-blue-500/20"></div>
                         <div className="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-blue-500/20"></div>
-                        <Sparkles className="w-10 h-10 text-blue-500/30 animate-pulse" />
+                        <Sparkles className="w-10 h-10 text-white-500/30 animate-pulse" />
                       </div>
                     </div>
 
@@ -131,38 +131,48 @@ export default function DailyDraw() {
             </div>
 
             {cardData && (
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key="tarot-reading"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.4 }}
-                  className="space-y-4 w-full "
-                >
-                  <div className="bg-[#0e071a] mx-auto my-auto border border-blue-950 rounded-xl p-5 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 p-3">
-                      <Sparkles className="w-4 h-4 text-blue-500/40" />
-                    </div>
+              <>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key="tarot-reading"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.4 }}
+                    className="space-y-4 w-full "
+                  >
+                    <div className="bg-[#0e071a] mx-auto my-auto border border-blue-950 rounded-xl p-5 relative overflow-hidden">
+                      <div className="absolute top-0 right-0 p-3">
+                        <Sparkles className="w-4 h-4 text-white-500/40" />
+                      </div>
 
-                    <span className="text-[10px] tracking-widest text-blue-500 font-bold block mb-1">
-                      THE DIVINE REVELATION
-                    </span>
-                    <h3 className="font-serif text-xl font-bold text-blue-200">
-                      {cardData?.name} —{" "}
-                      <span className="text-blue-400">
-                        {cardData.reversed ? "Reversed" : "Upright"}
+                      <span className="text-[10px] tracking-widest text-white-500 font-bold block mb-1">
+                        THE DIVINE REVELATION
                       </span>
-                    </h3>
+                      <h3 className="font-serif text-2xl font-bold text-yellow-500">
+                        {cardData?.name} —{" "}
+                        <span
+                          className={`border rounded-4xl px-4 py-1 ${
+                            cardData.reversed
+                              ? "text-orange-500"
+                              : "text-green-500"
+                          }`}
+                        >
+                          {cardData.reversed ? "Reversed" : "Upright"}
+                        </span>
+                      </h3>
 
-                    <p className="text-sm text-gray mt-2 italic leading-relaxed">
-                      "{cardData.description}"
-                    </p>
-                    <p className="text-sm text-gray mt-2 italic leading-relaxed">
-                      "{cardData.meaning}"
-                    </p>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                      <p className="text-m text-gray mt-2 ">
+                        {cardData.description}
+                      </p>
+                      <p
+                        className={`text-xl font-semibold mt-2 leading-relaxed ${cardData.reversed ? "text-orange-500" : "text-green-500"}`}
+                      >
+                        {cardData.meaning}
+                      </p>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </>
             )}
           </div>
         </div>

@@ -1,4 +1,4 @@
-import axios from '@/api/index'; 
+import axios from "@/api/index";
 import {
   CommonResponse,
   AccountType,
@@ -11,15 +11,15 @@ import {
 import { routes } from "./route";
 
 export const deckApi = {
-  getAllDecks: () =>
-    axios.get<CommonResponse<Decks[]>>(routes.resource),
+  getAllDecks: () => axios.get<CommonResponse<Decks[]>>(routes.resource),
   createNewDeck: (deck: DeckRequest) =>
     axios.post<CommonResponse<Decks>>(routes.new_deck, deck),
   updateDeck: (id: number, deck: DeckRequest) =>
     axios.put<CommonResponse<Decks>>(routes.update(id), deck),
   getCardsById: (id: number) =>
     axios.get<CommonResponse<Card[]>>(routes.get_by_id(id)),
-
-  createNewCard: (card: CardsRequest ) => axios.post(routes.new_card,
-    card )
+  createNewCard: (card: CardsRequest) =>
+    axios.post<CommonResponse<Card>>(routes.new_card, card),
+  filterCards: (id: number, reversed: boolean) =>
+    axios.get<CommonResponse<Card[]>>(routes.search(id, reversed)),
 };

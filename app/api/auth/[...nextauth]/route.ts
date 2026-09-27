@@ -1,6 +1,5 @@
 import NextAuth, { AuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
-import CredentialsProvider from "next-auth/providers/credentials";
 import { loginApi } from "@/api/login";
 
 export const authOptions: AuthOptions = {
@@ -19,6 +18,7 @@ export const authOptions: AuthOptions = {
       if (account && user) {
         const res = await loginApi.login({
           email: user.email!,
+          name: user.name!
         });
         if (res.data.data) {
           token.role = res.data.data.role!;

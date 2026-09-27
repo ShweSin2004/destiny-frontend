@@ -25,13 +25,13 @@ export default function ReaderPanel() {
               onClick={() => {
                 setActivePanel("dailydraw");
               }}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-xs font-bold tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-bold tracking-wider transition-all cursor-pointer ${
                 activePanel === "dailydraw"
                   ? "bg-blue-900/20 border-blue-400 text-white shadow-[0_0_15px_rgba(124,58,237,0.2)]"
-                  : "border-blue-900/50 bg-[#0a0512]/50 text-blue-400 hover:border-blue-800"
+                  : "border-blue-900/50 bg-[#0a0512]/50 text-white-400 hover:border-blue-800"
               }`}
             >
-              <Compass className="w-4 h-4" />
+              <Compass className="w-5 h-5" />
               DAILY DRAW
             </button>
 
@@ -40,13 +40,13 @@ export default function ReaderPanel() {
               onClick={() => {
                 setActivePanel("questiondraw");
               }}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-xs font-bold tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-bold tracking-wider transition-all cursor-pointer ${
                 activePanel === "questiondraw"
                   ? "bg-blue-900/20 border-blue-400 text-white shadow-[0_0_15px_rgba(124,58,237,0.2)]"
-                  : "border-blue-900/50 bg-[#0a0512]/50 text-blue-400 hover:border-blue-800"
+                  : "border-blue-900/50 bg-[#0a0512]/50 text-white-400 hover:border-blue-800"
               }`}
             >
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-5 h-5" />
               QUESTION SPREAD
             </button>
 
@@ -55,14 +55,14 @@ export default function ReaderPanel() {
               onClick={() => {
                 setActivePanel("readingrequests");
               }}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-xs font-bold tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-bold tracking-wider transition-all cursor-pointer ${
                 activePanel === "readingrequests"
                   ? "bg-blue-900/20 border-blue-400 text-white shadow-[0_0_15px_rgba(124,58,237,0.2)]"
-                  : "border-blue-900/50 bg-[#0a0512]/50 text-blue-400 hover:border-blue-800"
+                  : "border-blue-900/50 bg-[#0a0512]/50 text-white-400 hover:border-blue-800"
               }`}
             >
-              <MailOpen className="w-4 h-4" />
-              PRIESTESS INQUIRIES
+              <MailOpen className="w-5 h-5" />
+              CONSULTATIONS
             </button>
           </motion.div>
         </AnimatePresence>

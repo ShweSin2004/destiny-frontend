@@ -2,63 +2,67 @@
 import { ReadingRequests, ReadingStatus } from "@/api/type";
 import { useEffect, useState, useTransition } from "react";
 import ReplyBox from "../ReplyBox/ReplyBox";
-import { getAllRequests } from "./action";
+import { getAllRequests } from "../ReadingRequestModal/action";
 import { toast } from "sonner";
-import { Mail, MailOpen } from "lucide-react";
+import { MailOpen } from "lucide-react";
+import { useSession } from "next-auth/react";
+import ReadingRequestMod from "../ReadingRequestModal/ReadingRequestModal";
 
 export default function AllRequests() {
   const [replyModalOpen, setReplyModalOpen] = useState(false);
   const [editReadingRequest, setEditReadingRequest] =
     useState<ReadingRequests | null>(null);
-  const [pending, startTransition] = useTransition();
   const [status, setStatus] = useState<ReadingStatus | null>(null);
   const [allRequests, setAllRequests] = useState<ReadingRequests[] | null>(
     null,
   );
+  const [requestModalOpen, setRequestModalOpen] = useState(false);
+
+  const session = useSession();
+
+  const loadRequests = async () => {
+    const res = await getAllRequests(status);
+    if (res.success) {
+      setAllRequests(res.data);
+    } else {
+      toast.error("Failed to fetch reading requests");
+    }
+  };
 
   useEffect(() => {
-    startTransition(async () => {
-      const res = await getAllRequests(status);
-      if (res.success) {
-        toast.success(res.message ?? "Fetch reading requests successfullly.");
-        console.log(res.data, "data..");
-        setAllRequests(res.data);
-      } else {
-        toast.error(res.message ?? "Failed to fetch reading requests");
-      }
-    });
+    loadRequests();
   }, [status]);
 
   return (
     <>
       <main className="space-y-6 mx-auto my-auto w-full p-4">
         <div>
-          <h2 className="font-serif text-2xl font-bold italic text-blue-200 flex items-center gap-2">
-            <MailOpen className="w-6 h-6 text-blue-400" />
+          <h2 className="font-serif text-3xl font-bold italic text-white-200 flex items-center gap-2">
+            <MailOpen className="w-6 h-6 text-white-400" />
             All Reading Requests
           </h2>
-          <p className="text-xs text-blue-400/70 mt-1">
+          <p className="text-blue-400/70 mt-1">
             All the souls searching for your guidance. Show them the way to the
             light with your guidance
           </p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="flex w-full gap-6 justify-between">
           {/* Requests Ledger (Col 1-8) */}
-          <div className="lg:col-span-8 bg-[#0a0512] border border-blue-950 rounded-xl p-5">
+          <div className="lg:col-span-8 w-2/3 bg-[#0a0512] h-120 overflow-y-auto  border border-blue-950 rounded-xl p-5">
             {!allRequests ? (
-              <div className="py-12 text-center text-xs text-blue-500/50">
+              <div className="py-12 text-center text-sm text-white-500/50">
                 No formal consultations submitted.
               </div>
             ) : (
-              <div className="space-y-3.5 h-100 overflow-y-auto pr-1">
+              <div className="space-y-3.5 pr-1">
                 <div className="flex gap-2 bg-[#0a0512] border border-blue-950 p-1 rounded-lg">
                   <button
                     id="tab-all"
                     onClick={() => setStatus(null)}
-                    className={`flex items-center gap-1 px-4 py-1.5 rounded-md text-xs font-semibold tracking-wider transition-colors cursor-pointer ${
+                    className={`flex items-center gap-1 px-4 py-1.5 rounded-md text-sm font-semibold tracking-wider transition-colors cursor-pointer ${
                       status === null
                         ? "bg-blue-900/60 text-white"
-                        : "text-blue-400 hover:text-blue-300"
+                        : "text-white-400 hover:text-white-300"
                     }`}
                   >
                     All
@@ -67,10 +71,10 @@ export default function AllRequests() {
                   <button
                     id="tab-completed"
                     onClick={() => setStatus("COMPLETED")}
-                    className={`flex items-center gap-1 px-4 py-1.5 rounded-md text-xs font-semibold tracking-wider transition-colors cursor-pointer ${
+                    className={`flex items-center gap-1 px-4 py-1.5 rounded-md text-sm font-semibold tracking-wider transition-colors cursor-pointer ${
                       status === "COMPLETED"
                         ? "bg-blue-900/60 text-white"
-                        : "text-blue-400 hover:text-blue-300"
+                        : "text-white-400 hover:text-white-300"
                     }`}
                   >
                     Completed
@@ -79,10 +83,10 @@ export default function AllRequests() {
                   <button
                     id="tab-pending"
                     onClick={() => setStatus("PENDING")}
-                    className={`flex items-center gap-1 px-4 py-1.5 rounded-md text-xs font-semibold tracking-wider transition-colors cursor-pointer ${
+                    className={`flex items-center gap-1 px-4 py-1.5 rounded-md text-sm font-semibold tracking-wider transition-colors cursor-pointer ${
                       status === "PENDING"
                         ? "bg-blue-900/60 text-white"
-                        : "text-blue-400 hover:text-blue-300"
+                        : "text-white-400 hover:text-white-300"
                     }`}
                   >
                     Pending
@@ -94,7 +98,7 @@ export default function AllRequests() {
                     key={req.id}
                     className="border rounded-lg p-4 bg-[#030008] transition-all border-blue-950"
                   >
-                    <div className="flex items-center items-center gap-2 text-[10px]">
+                    <div className="flex items-center items-center gap-2 text-[14px]">
                       <div>
                         <span className="text-blue-500 font-bold">
                           REQ N° {idx + 1}
@@ -114,20 +118,43 @@ export default function AllRequests() {
                       </span>
                     </div>
                     <div className="flex justify-between p-1">
-                      <p className="text-xs text-blue-200 mt-2 font-medium">
+                      <p className="text-white-200 mt-2 font-medium">
                         "{req.requestQuestion}"
                       </p>
 
-                      <button
-                        id={`btn-reply-req-${req.id}`}
-                        onClick={() => {
-                          setReplyModalOpen(true);
-                          setEditReadingRequest(req);
-                        }}
-                        className="bg-purple-900/30 border border-purple-800 text-purple-200 hover:bg-purple-900 hover:text-white px-3 py-1 rounded text-[10px] font-semibold transition-all cursor-pointer"
-                      >
-                        Write Reply
-                      </button>
+                      <div className="flex gap-2">
+                        <button
+                          id={`btn-reply-req-${req.id}`}
+                          type="button"
+                          onClick={() => {
+                            setReplyModalOpen(true);
+                            setEditReadingRequest(req);
+                          }}
+                          hidden={
+                            req.status === "COMPLETED" ||
+                            session.data?.user.role !== "READER"
+                          }
+                          className="bg-purple-900/30 border border-purple-800 text-purple-200 hover:bg-purple-900 hover:text-white px-3 py-1 rounded text-[14px] font-semibold transition-all cursor-pointer"
+                        >
+                          Write Reply
+                        </button>
+
+                        <button
+                          id={`btn-reply-req-${req.id}`}
+                          type="button"
+                          onClick={() => {
+                            setRequestModalOpen(true);
+                            setEditReadingRequest(req);
+                          }}
+                          hidden={
+                            req.status === "COMPLETED" ||
+                            session.data?.user.role == "READER"
+                          }
+                          className="bg-green-900/30 border flex border-green-800 text-purple-200 hover:bg-green-900 hover:text-white px-3 py-1 rounded text-[14px] font-semibold transition-all cursor-pointer"
+                        >
+                          Edit
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -136,11 +163,26 @@ export default function AllRequests() {
           </div>
 
           {/* Reply Composition Box (Col 9-12) */}
-          <ReplyBox
-            open={replyModalOpen}
-            setOpen={setReplyModalOpen}
-            readingRequest={editReadingRequest}
-          />
+          <div className="flex flex-col w-1/3 gap-4">
+            {replyModalOpen && (
+              <ReplyBox
+                open={replyModalOpen}
+                setOpen={setReplyModalOpen}
+                readingRequest={editReadingRequest}
+                onSuccess={loadRequests}
+              />
+            )}
+
+            {requestModalOpen && (
+              <ReadingRequestMod
+                open={requestModalOpen}
+                setOpen={setRequestModalOpen}
+                reader={editReadingRequest?.reader ?? null}
+                reading={editReadingRequest}
+                onSuccess={loadRequests}
+              />
+            )}
+          </div>
         </div>
       </main>
     </>

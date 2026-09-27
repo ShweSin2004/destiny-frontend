@@ -1,11 +1,13 @@
 "use client";
-
 import { signOut } from "next-auth/react";
-import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function logout() {
-  useEffect(() => {
-    signOut();
-  }, []);
+  const router = useRouter();
+  const handleLogout = async () => {
+    signOut({ redirect: false }).then(() => router.push("/"));
+  };
+
+  handleLogout();
   return <div>logging out...</div>;
 }

@@ -2,15 +2,9 @@
 import { motion } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { signIn, getSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useSession } from "next-auth/react";
-import { login, register } from "./action";
 
 export default function LoginOrRegister() {
-  const { data: session, status } = useSession();
-
-  const router = useRouter();
   const [isLogin, setIsLogin] = useState(true);
 
   const handleLogIn = async () => {
@@ -18,41 +12,6 @@ export default function LoginOrRegister() {
       await signIn("google", {
         redirect: false,
       });
-    } catch (error) {
-      console.log("[[ERROR MESSAGE INCOMING.....]]\n" + error);
-    }
-  };
-
-  const handleSignUp = async () => {
-    try {
-      const res = await signIn("google", {
-        redirect: false,
-      });
-
-      if (res?.error) {
-        throw new Error(res.error);
-      }
-
-      if (session?.user) {
-        var email = session?.user?.email;
-        var name = session?.user?.name;
-      }
-      const password = "1234";
-
-      console.log(session, "...................session");
-
-      if (email && name) {
-        await register({ email, name, password });
-        const loginResponse = await login({ email });
-        const role = loginResponse.data?.role;
-
-        if (role === "USER") {
-          router.push("/services");
-        } else if (role === "ADMIN") {
-          router.push("/admin-dashboard");
-        } else if (role === "READER") {
-        }
-      }
     } catch (error) {
       console.log("[[ERROR MESSAGE INCOMING.....]]\n" + error);
     }
@@ -71,12 +30,12 @@ export default function LoginOrRegister() {
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
           className="inline-flex items-center justify-center w-16 h-16 rounded-full border border-blue-500/30 bg-blue-950/20 mb-4"
         >
-          <Sparkles className="w-8 h-8 text-blue-400" />
+          <Sparkles className="w-8 h-8 text-white-400" />
         </motion.div>
-        <h2 className="font-serif text-3xl font-bold tracking-wider text-blue-200">
+        <h2 className="font-serif text-3xl font-bold tracking-wider text-white-200">
           Destiny
         </h2>
-        <p className="text-blue-400/70 text-sm mt-1">
+        <p className="text-white-400/70 text-sm mt-1">
           Unlock your cosmic path through the sacblue cards
         </p>
       </div>
@@ -89,7 +48,7 @@ export default function LoginOrRegister() {
             setIsLogin(true);
           }}
           className={`flex-1 pb-3 text-sm font-semibold tracking-wide transition-colors relative ${
-            isLogin ? "text-blue-300" : "text-gray-500 hover:text-gray-400"
+            isLogin ? "text-white-300" : "text-gray-500 hover:text-gray-400"
           }`}
         >
           LOG IN
@@ -107,7 +66,7 @@ export default function LoginOrRegister() {
             setIsLogin(false);
           }}
           className={`flex-1 pb-3 text-sm font-semibold tracking-wide transition-colors relative ${
-            !isLogin ? "text-blue-300" : "text-gray-500 hover:text-gray-400"
+            !isLogin ? "text-white-300" : "text-gray-500 hover:text-gray-400"
           }`}
         >
           SIGN UP
@@ -124,7 +83,7 @@ export default function LoginOrRegister() {
         <button
           id="btn-login-google"
           onClick={handleLogIn}
-          className="w-full border border-blue-900/50 hover:bg-blue-950 bg-black/20 text-blue-300 font-semibold text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
+          className="w-full border border-blue-900/50 hover:bg-blue-950 bg-black/20 text-white-300 font-semibold text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
@@ -149,8 +108,8 @@ export default function LoginOrRegister() {
       ) : (
         <button
           id="btn-login-google"
-          onClick={handleSignUp}
-          className="w-full border border-blue-900/50 hover:bg-blue-950 bg-black/20 text-blue-300 font-semibold text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
+          onClick={handleLogIn}
+          className="w-full border border-blue-900/50 hover:bg-blue-950 bg-black/20 text-white-300 font-semibold text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
