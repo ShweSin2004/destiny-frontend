@@ -49,8 +49,8 @@ export default function AllRequests() {
         <div className="flex w-full gap-6 justify-between">
           {/* Requests Ledger (Col 1-8) */}
           <div className="lg:col-span-8 w-2/3 bg-[#0a0512] h-120 overflow-y-auto  border border-blue-950 rounded-xl p-5">
-            {!allRequests ? (
-              <div className="py-12 text-center text-sm text-white-500/50">
+            {!allRequests || allRequests.length < 1 ? (
+              <div className="p-12 text-center text-white-500/50">
                 No formal consultations submitted.
               </div>
             ) : (

@@ -51,7 +51,7 @@ export interface DeckRequest {
 export interface Decks {
   deckName: string;
   id: number;
-  category: string;
+  category: "TAROT" | "ORACLE";
   numOfCards: number;
 }
 

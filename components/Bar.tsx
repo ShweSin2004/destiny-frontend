@@ -59,7 +59,7 @@ export default function Bar() {
             <button
               id="btn-logout"
               onClick={handleLogout}
-              className="px-4 py-2 border border-blue-900/50 hover:bg-blue-950 transition-all text-sm rounded-full font-semibold cursor-pointer text-white-300 hover:text-white"
+              className="px-4 py-2 border border-blue-900 hover:bg-blue-950 transition-all text-sm rounded-full font-semibold cursor-pointer text-white-300 hover:text-white"
             >
               Logout
             </button>

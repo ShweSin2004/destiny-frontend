@@ -18,7 +18,6 @@ import {
   deleteCard,
   filterCards,
   getAllCards,
-  updateUser,
 } from "./action";
 import { toast } from "sonner";
 import UsersBox from "../AllUsersBox/UsersBox";
@@ -34,7 +33,8 @@ export default function AdminPanel({ allUsers, deckList }: AdminProp) {
   const [activeTab, setActiveTab] = useState<
     "daily_draw" | "question_draw" | "users" | "requests" | "decks"
   >("users");
-  const [chosenDeck, setChosenDeck] = useState<number>(1);
+  const [chosenDeckId, setchosenDeckId] = useState<number>(deckList[0].id);
+  const [chosenDeck, setChosenDeck] = useState<Decks>();
   const [pending, startTransition] = useTransition();
   const [cards, setCards] = useState<Card[] | null>();
 
@@ -69,14 +69,14 @@ export default function AdminPanel({ allUsers, deckList }: AdminProp) {
   };
 
   const handleAddCard = () => {
-    if (!chosenDeck || !newCardName || !newCardDesc || !newMeaning) {
+    if (!chosenDeckId || !newCardName || !newCardDesc || !newMeaning) {
       toast.error("Fields cannot be empty");
       return;
     }
 
     startTransition(async () => {
       const res = await createnewCard({
-        deckId: chosenDeck,
+        deckId: chosenDeckId,
         name: newCardName,
         description: newCardDesc,
         meaning: newMeaning,
@@ -95,9 +95,10 @@ export default function AdminPanel({ allUsers, deckList }: AdminProp) {
   };
 
   useEffect(() => {
+    if (!chosenDeckId) return;
     if (uprightOrReversed == null) {
       startTransition(async () => {
-        const res = await getAllCards(chosenDeck);
+        const res = await getAllCards(chosenDeckId);
         if (res.success) {
           setCards(res.data);
         } else {
@@ -108,7 +109,7 @@ export default function AdminPanel({ allUsers, deckList }: AdminProp) {
     }
 
     startTransition(async () => {
-      const res = await filterCards(chosenDeck, uprightOrReversed);
+      const res = await filterCards(chosenDeckId, uprightOrReversed);
       if (res.success) {
         setCards(res.data);
       } else {
@@ -118,17 +119,18 @@ export default function AdminPanel({ allUsers, deckList }: AdminProp) {
   }, [uprightOrReversed]);
 
   useEffect(() => {
-    if (!chosenDeck) return;
+    if (!chosenDeckId) return;
 
     startTransition(async () => {
-      const res = await getAllCards(chosenDeck);
+      const res = await getAllCards(chosenDeckId);
       if (res.success) {
         setCards(res.data);
       } else {
         toast.error(res.message ?? "Failed to fetch cards");
       }
     });
-  }, [chosenDeck]);
+    setChosenDeck(deckList[chosenDeckId]);
+  }, [chosenDeckId]);
 
   const handleDeleteCard = (card: Card) => {
     startTransition(async () => {
@@ -231,8 +233,8 @@ export default function AdminPanel({ allUsers, deckList }: AdminProp) {
                 <div className="flex flex-col gap-2">
                   <select
                     id="deck-select"
-                    value={chosenDeck}
-                    onChange={(e) => setChosenDeck(parseInt(e.target.value))}
+                    value={chosenDeckId ?? ""}
+                    onChange={(e) => setchosenDeckId(parseInt(e.target.value))}
                     className="bg-[#030008] border border-blue-950 rounded py-1 px-3 text-sm text-white-200 focus:outline-none focus:border-blue-600"
                   >
                     {deckList.map((d) => (
@@ -380,8 +382,10 @@ export default function AdminPanel({ allUsers, deckList }: AdminProp) {
             </div>
 
             {/* Form 2: Add Card */}
-            <div className="bg-[#0a0512] border border-blue-950 rounded-xl p-5 space-y-4"
-            hidden={chosenDeck == 1 && cards?.length! > 155}>
+            <div
+              className="bg-[#0a0512] border border-blue-950 rounded-xl p-5 space-y-4"
+              hidden={chosenDeck?.category! == "TAROT" && cards?.length! > 155}
+            >
               <h4 className="font-serif text-sm font-bold text-white-300 pb-2 border-b border-blue-950 flex items-center gap-1.5">
                 <Plus className="w-4.5 h-4.5 text-white-400" /> Forge card in
                 Deck
